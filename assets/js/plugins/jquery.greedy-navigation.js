@@ -1,87 +1,89 @@
-/*
-* Greedy Navigation
-*
-* http://codepen.io/lukejacksonn/pen/PwmwWV
-*
-*/
+// jquery.greedy-navigation.js
+// Keep navigation links accessible at each screen width. Place links that do not
+// fit on the first row in a menu that supports the keyboard and screen readers.
+// Design: the website accessibility review.
+// Run after: the navigation element is available and jQuery is loaded.
+// Inputs: #site-nav and its visible and additional navigation lists.
+// Outputs: the displayed navigation and the menu button's expanded state.
+// Layout:
+// SETUP — Define the navigation elements and layout helper
+// STEP 1 — Keep navigation accessible when the screen size changes
+// STEP 2 — Support opening and closing the additional links
 
-var $nav = $('#site-nav');
-var $btn = $('#site-nav button');
-var $vlinks = $('#site-nav .visible-links');
-var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
-var $hlinks = $('#site-nav .hidden-links');
+// ==================================================
+// SETUP — Define the navigation elements and layout helper
+// The widths record how much space is needed to restore each hidden link.
+// ==================================================
+var $navigation = $('#site-nav');
+var $menuButton = $('#site-nav button');
+var $visibleLinks = $('#site-nav .visible-links');
+var $persistentTail = $visibleLinks.children('.persist.tail');
+var $additionalLinks = $('#site-nav .hidden-links');
+var linkWidths = [];
 
-var breaks = [];
+function updateNavigation() {
+  var availableSpace = $menuButton.hasClass('hidden') ? $navigation.width() : $navigation.width() - $menuButton.width() - 30;
 
-function updateNav() {
-
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
+  if ($visibleLinks.width() > availableSpace) {
+    while ($visibleLinks.width() > availableSpace && $visibleLinks.children(':not(.persist)').length > 0) {
+      linkWidths.push($visibleLinks.width());
+      $visibleLinks.children(':not(.persist)').last().prependTo($additionalLinks);
+      availableSpace = $menuButton.hasClass('hidden') ? $navigation.width() : $navigation.width() - $menuButton.width() - 30;
+      $menuButton.removeClass('hidden');
     }
-
-    // The visible list is not overflowing
   } else {
-
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
-        $hlinks.children().first().insertBefore($vlinks_persist_tail);
+    while (linkWidths.length > 0 && availableSpace > linkWidths[linkWidths.length - 1]) {
+      if ($persistentTail.length > 0) {
+        $additionalLinks.children().first().insertBefore($persistentTail);
       } else {
-        $hlinks.children().first().appendTo($vlinks);
+        $additionalLinks.children().first().appendTo($visibleLinks);
       }
-      breaks.pop();
+      linkWidths.pop();
     }
 
-    // Hide the dropdown btn if hidden list is empty
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
+    if (linkWidths.length < 1) {
+      $menuButton.addClass('hidden').removeClass('close');
+      $additionalLinks.addClass('hidden');
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
+  $menuButton.attr('count', linkWidths.length);
+  $menuButton.attr('aria-expanded', !$additionalLinks.hasClass('hidden'));
 
-  // update masthead height and the body/sidebar top padding
-  var mastheadHeight = $('.masthead').height();
-  $('body').css('padding-top', mastheadHeight + 'px');
-  // The left column starts below the menu bar on wide screens only; the width is $large in /_sass/_themes.scss
-  if (window.matchMedia("(min-width: 57.8125em)").matches) {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
+  // Keep the page content below the fixed navigation bar.
+  var navigationHeight = $('.masthead').height();
+  $('body').css('padding-top', navigationHeight + 'px');
+  if (window.matchMedia('(min-width: 57.8125em)').matches) {
+    $('.sidebar').css('padding-top', navigationHeight + 'px');
   } else {
-    $(".sidebar").css("padding-top", "");
+    $('.sidebar').css('padding-top', '');
   }
-
 }
 
-// Window listeners
+// ==================================================
+// STEP 1 — Keep navigation accessible when the screen size changes
+// Orientation events supplement resizing on browsers that provide them.
+// ==================================================
+$(window).on('resize', updateNavigation);
+if (screen.orientation) {
+  screen.orientation.addEventListener('change', updateNavigation);
+}
 
-$(window).on('resize', function () {
-  updateNav();
-});
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
-
-$btn.on('click', function () {
-  $hlinks.toggleClass('hidden');
+// ==================================================
+// STEP 2 — Support opening and closing the additional links
+// Escape returns keyboard focus to the button after closing its menu.
+// ==================================================
+$menuButton.on('click', function () {
+  $additionalLinks.toggleClass('hidden');
   $(this).toggleClass('close');
+  $(this).attr('aria-expanded', !$additionalLinks.hasClass('hidden'));
 });
 
-updateNav();
+$navigation.on('keydown', function (event) {
+  if (event.key === 'Escape' && !$additionalLinks.hasClass('hidden')) {
+    $additionalLinks.addClass('hidden');
+    $menuButton.removeClass('close').attr('aria-expanded', false).trigger('focus');
+  }
+});
+
+updateNavigation();

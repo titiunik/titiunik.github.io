@@ -11,6 +11,11 @@
 {% else %}
   {% assign title = post.title %}
 {% endif %}
+{% assign title_ending = post.title | strip_html | strip | slice: -1, 1 %}
+{% assign title_period = '.' %}
+{% if title_ending == '?' or title_ending == '!' or title_ending == '.' %}
+  {% assign title_period = '' %}
+{% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
@@ -26,14 +31,11 @@
       </div>
     {% endif %}
 
-  {% comment %} Determine the correct link for the title {% endcomment %}
   {% if post.title_link contains "http" %}
       {% assign final_title_link = post.title_link %}
   {% else %}
       {% assign final_title_link = base_path | append: post.title_link %}
   {% endif %}
-    <!-- Embed each publication inside a list  so it appears with  bullet -->
-    <!-- Allows up to 5 PDF files and up to 3 external links, each with its customized description-->
      <ul>
     <li>
      {% if  post.coauthors %} 
@@ -44,9 +46,9 @@
           {% endif %}
      {% else %}
           {% if post.title_link %}
-            <p><a href="{{ final_title_link }}" rel="permalink">{{ title  | strip }}</a>.</p>
+            <p><a href="{{ final_title_link }}" rel="permalink">{{ title | strip }}</a>{{ title_period }}</p>
           {% else %}
-          <p>{{ title | strip }}.</p>
+          <p>{{ title | strip }}{{ title_period }}</p>
           {% endif %}
      {% endif %}          
  
@@ -69,16 +71,6 @@
      </li> 
      </ul>
 
-      <!-- Embed each publication inside a header
-   
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-      {% endif %}
-    </h2>
-      -->
           
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>

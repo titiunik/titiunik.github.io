@@ -11,5 +11,5 @@ links:
   - name: "Paper"
     url: "/files/publications/KeeleTitiunik2016-PSRM.pdf"
   - name: "Replication"
-    url: "https://titiunik.github.io/papers/KeeleTitiunik2016-PSRM-replication-files.zip"
+    url: "https://doi.org/10.7910/DVN/26498"
 ---

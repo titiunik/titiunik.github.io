@@ -10,4 +10,6 @@ title_link: "/files/publications/CattaneoTitiunikVazquezBare2017-JPAM.pdf"
 links:
   - name: "Paper"
     url: "/files/publications/CattaneoTitiunikVazquezBare2017-JPAM.pdf"
+  - name: "Replication"
+    url: "https://github.com/rdpackages-replication/CTV_2017_JPAM"
 ---

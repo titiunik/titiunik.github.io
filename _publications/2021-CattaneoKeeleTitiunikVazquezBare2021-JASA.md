@@ -12,4 +12,6 @@ links:
     url: "/files/publications/CattaneoKeeleTitiunikVazquezBare2021-JASA.pdf"
   - name: "Appendix"
     url: "/files/publications/CattaneoKeeleTitiunikVazquezBare2021-JASA-SA.pdf"
+  - name: "Replication"
+    url: "https://github.com/rdpackages-replication/CKTV_2021_JASA"
 ---

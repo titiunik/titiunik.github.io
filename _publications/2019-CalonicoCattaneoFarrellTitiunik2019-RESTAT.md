@@ -12,4 +12,6 @@ links:
     url: "/files/publications/CalonicoCattaneoFarrellTitiunik2019-RESTAT.pdf"
   - name: "Appendix"
     url: "/files/publications/CalonicoCattaneoFarrellTitiunik2019-RESTAT-SA.pdf"
+  - name: "Replication"
+    url: "https://github.com/rdpackages-replication/CCFT_2019_RESTAT"
 ---

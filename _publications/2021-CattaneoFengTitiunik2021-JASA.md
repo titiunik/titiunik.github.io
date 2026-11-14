@@ -12,4 +12,6 @@ links:
     url: "/files/publications/CattaneoFengTitiunik2021-JASA.pdf"
   - name: "Appendix"
     url: "/files/publications/CattaneoFengTitiunik2021-JASA-SA.pdf"
+  - name: "Replication"
+    url: "https://github.com/mdcattaneo/replication-CFT_2021_JASA"
 ---

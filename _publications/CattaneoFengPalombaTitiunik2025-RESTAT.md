@@ -12,4 +12,6 @@ links:
     url: "/files/publications/CattaneoFengPalombaTitiunik2025-RESTAT-SA.pdf"
   - name: "Software"
     url: "https://nppackages.github.io/scpi/"
+  - name: "Replication"
+    url: "https://github.com/nppackages-replication/CFPT_2027_RESTAT"
 ---

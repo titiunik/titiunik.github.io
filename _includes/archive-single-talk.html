@@ -27,7 +27,7 @@
     {% endif %}
     <h2 class="archive__item-title" itemprop="headline">
     {% if post.titleurl %}
-    <a href="{{ post.slides }}">{{ title }}</a>
+    <a href="{{ post.titleurl }}">{{ title }}</a>
     {% else %}
     <strong>{{ title }}</strong>
     {% endif %}
@@ -54,7 +54,7 @@
     {% if post.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>{% endif %}
 
     {% if post.slides %}
-    <a href="{{ post.slides }}">Donwload Slides</a>
+    <a href="{{ post.slides }}">Download Slides</a>
     {% endif %}
 
   </article>
