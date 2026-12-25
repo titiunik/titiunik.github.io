@@ -1,6 +1,5 @@
 ---
 permalink: /
-title: "Welcome"
 description: "Rocío Titiunik, Professor of Politics at Princeton University, studies quantitative methods, causal inference, and political institutions."
 author_profile: true
 redirect_from: 
