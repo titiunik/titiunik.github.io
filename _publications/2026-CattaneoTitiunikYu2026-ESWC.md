@@ -5,6 +5,6 @@ category: chapters
 coauthors: 'Matias Cattaneo and Rae Yu'
 date: 2026-01-01
 venue: 'Advances in Economics and Econometrics: Thirteenth World Congress, Cambridge University Press'
-pages: 'Vol. 1, Ch. 2, to appear, 2026'
+pages: 'Vol. 1, Ch. 2, forthcoming'
 title_link: "/files/publications/CattaneoTitiunikYu2026-ESWC.pdf"
 ---

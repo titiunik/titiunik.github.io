@@ -1,0 +1,35 @@
+---
+layout: archive
+title: "Research"
+description: "Research by Rocío Titiunik: research in progress, monographs, journal articles, statistical software articles, and book chapters."
+permalink: /research/
+author_profile: true
+redirect_from:
+  - /publications/
+  - /inprogress/
+---
+
+{% if site.author.googlescholar %}
+  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% endif %}
+
+{% include base_path %}
+
+<h2>Research in Progress</h2><hr />
+{% for post in site.inprogress reversed %}
+    {% include archive-single-publication.html %}
+{% endfor %}
+
+{% for category in site.publication_category %}
+  {% assign title_shown = false %}
+  {% for post in site.publications reversed %}
+    {% if post.category != category[0] %}
+      {% continue %}
+    {% endif %}
+    {% unless title_shown %}
+      <h2>{{ category[1].title }}</h2><hr />
+      {% assign title_shown = true %}
+    {% endunless %}
+    {% include archive-single-publication.html %}
+  {% endfor %}
+{% endfor %}

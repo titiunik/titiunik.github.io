@@ -16,11 +16,8 @@ main:
   - title: "Bio"
     url: /bio/
 
-  - title: "Publications"
-    url: /publications/
-
-  - title: "Research in Progress"
-    url: /inprogress/
+  - title: "Research"
+    url: /research/
 
   - title: "Software"
     url: /software/  
@@ -33,3 +30,6 @@ main:
     
   - title: "Short Courses"
     url: /shcourses/
+
+  - title: "Service"
+    url: /service/

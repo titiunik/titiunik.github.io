@@ -1,0 +1,122 @@
+/* ==========================================================================
+   SITE STYLE
+   The look of this site on top of the template: headings, links, lists of
+   papers, menu and picture. Imported last, so what is here takes precedence.
+   Text size is in _reset.scss, fonts in _themes.scss, colors in
+   theme/_default_light.scss.
+   ========================================================================== */
+
+/* Headings: page title, section, subsection */
+
+.page__title,
+.archive .page__title {
+  margin-bottom: 0.7em;
+  font-size: 1.6em;
+  letter-spacing: -0.01em;
+}
+
+.archive h2:not(.archive__item-title) {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: 1.2em;
+}
+
+.archive h3 {
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+  font-size: 1em;
+}
+
+.archive h2 + hr {
+  margin: 0 0 1em;
+}
+
+.archive h2 + h3 {
+  margin-top: 0.8em;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--global-heading-color);
+}
+
+/* Links in the text: a thin, light underline that darkens under the pointer */
+
+.archive a,
+.page__content a {
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 90, 150, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.archive a:hover,
+.page__content a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Lists */
+
+.archive ul {
+  margin-top: 0.4em;
+  padding-left: 1.2em;
+}
+
+.archive li::marker {
+  color: #b4bbc2;
+}
+
+/* Lists of papers: no bullets; journal and extra links in gray below the title */
+
+.list__item ul {
+  margin: 0 0 1.1em;
+  padding-left: 0;
+  list-style: none;
+}
+
+.list__item li p + p {
+  color: var(--global-text-color-light);
+  font-size: 0.95em;
+}
+
+/* Menu: more height, gray links, the current page in the text color */
+
+.masthead__inner-wrap {
+  padding-top: 0.75em;
+  padding-bottom: 0.75em;
+}
+
+.greedy-nav a[aria-current="page"] {
+  color: var(--global-heading-color);
+}
+
+.greedy-nav .visible-links a:before {
+  height: 2px;
+}
+
+/* Space between the menu and the page */
+
+#main {
+  margin-top: 2.4em;
+}
+
+/* Column with picture, name and links: a round picture as wide as the text */
+
+.sidebar img.author__avatar {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.sidebar .author__name {
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+.sidebar .author__urls i {
+  color: var(--global-text-color-light);
+}

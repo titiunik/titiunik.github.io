@@ -5,6 +5,6 @@ category: manuscripts
 coauthors: 'Matias Cattaneo'
 date: 2026-06-05
 venue: 'Journal of the American Medical Association'
-pages: 'forthcoming'
+pages: '336(23): 2185-2186, 2026'
 title_link: "/files/publications/CattaneoTitiunik2026-JAMA.pdf"
 ---
