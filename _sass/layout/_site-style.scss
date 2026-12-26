@@ -35,6 +35,15 @@
   margin-top: 0.8em;
 }
 
+/* The page starts at its first section, level with the picture */
+
+.archive > .page__title + h2:not(.archive__item-title),
+.archive > .page__title + div > h2:first-child:not(.archive__item-title),
+.archive > .page__title + p,
+.archive > .page__title + .list__item .archive__item-title {
+  margin-top: 0;
+}
+
 h1,
 h2,
 h3 {
@@ -80,19 +89,41 @@ h3 {
   font-size: 0.95em;
 }
 
-/* Menu: more height, gray links, the current page in the text color */
+/* Menu: more height, gray links, the current page in white on a dark background */
 
 .masthead__inner-wrap {
   padding-top: 0.75em;
   padding-bottom: 0.75em;
 }
 
-.greedy-nav a[aria-current="page"] {
-  color: var(--global-heading-color);
+.greedy-nav .visible-links a {
+  margin: 0 0.25rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: $border-radius;
+}
+
+.greedy-nav .visible-links li:first-child {
+  padding-right: 0;
+}
+
+.greedy-nav .visible-links li:first-child a {
+  margin-left: -0.75rem;
 }
 
 .greedy-nav .visible-links a:before {
+  left: 0.75rem;
+  width: calc(100% - 1.5rem);
   height: 2px;
+}
+
+.greedy-nav a[aria-current="page"],
+.greedy-nav a[aria-current="page"]:hover {
+  background: var(--global-heading-color);
+  color: #fff;
+}
+
+.greedy-nav .visible-links a[aria-current="page"]:before {
+  display: none;
 }
 
 /* Space between the menu and the page */
